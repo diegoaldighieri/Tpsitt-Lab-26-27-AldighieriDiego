@@ -46,7 +46,7 @@ int main() {
     while (command != "quit")
     {
         booking.printStatus();
-        std::cout << "What would you like to do?: "
+        std::cout << "What would you like to do?: ";
         std::cin.getline(command);
 
         // handle the command
