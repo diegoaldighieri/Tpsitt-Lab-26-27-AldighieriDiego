@@ -1,4 +1,7 @@
 #include <iostream>
+#include <sstream>
+#include <string>
+#include <limits>
 
 class FlightBooking {
 public:
@@ -7,6 +10,7 @@ public:
     bool reserveSeats(int number_ob_seats);
     bool canceReservations(int number_ob_seats);
 private:
+    int maxReservations();
     int id;
     int capacity;
     int reserved;
@@ -24,7 +28,7 @@ bool FlightBooking::reserveSeats(int number_ob_seats)
     return false;
 }
 
-bool FlightBooking::canceReservations(int number_ob_seats);
+bool FlightBooking::canceReservations(int number_ob_seats)
 {
     // try to cancel reservations and return 'true' on success
     // keep the limits in mind
@@ -47,7 +51,7 @@ int main() {
     {
         booking.printStatus();
         std::cout << "What would you like to do?: ";
-        std::cin.getline(command);
+        std::getline(std::cin, command);
 
         // handle the command
     }
