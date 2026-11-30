@@ -15,10 +15,15 @@ private:
     int capacity;
     int reserved;
 };
-// ...
+
 FlightBooking::FlightBooking(int id, int capacity, int reserved)
 {
-    // Save data to members according to limits
+    this->id = id;
+    this->capacity = capacity;
+    int max = capacity * 105 / 100;
+    if (reserved < 0) reserved = 0;
+    if (reserved > max) reserved = max;
+    this->reserved = reserved;
 }
 
 bool FlightBooking::reserveSeats(int number_ob_seats)
