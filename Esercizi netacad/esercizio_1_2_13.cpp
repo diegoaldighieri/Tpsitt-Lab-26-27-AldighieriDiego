@@ -28,16 +28,17 @@ FlightBooking::FlightBooking(int id, int capacity, int reserved)
 
 bool FlightBooking::reserveSeats(int number_ob_seats)
 {
-    // try to add reservations and return 'true' on success
-    // keep the limits in mind
-    return false;
+    if (number_ob_seats <= 0) return false;
+    if (reserved + number_ob_seats > capacity * 105 / 100) return false;
+    reserved += number_ob_seats;
+    return true;
 }
 
 bool FlightBooking::canceReservations(int number_ob_seats)
 {
-    // try to cancel reservations and return 'true' on success
-    // keep the limits in mind
-    return false;
+    if (number_ob_seats <= 0 || number_ob_seats > reserved) return false;
+    reserved -= number_ob_seats;
+    return true;
 }
 
 int main() {
