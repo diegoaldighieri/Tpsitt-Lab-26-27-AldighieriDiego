@@ -48,3 +48,5 @@ add_executable(poli_notifiche Polimorfismo/Es4/notifiche.cpp)
 
 
 add_executable(lezione_12_11 "Lezione 12-11/main.cpp")
+
+add_executable(netacad_1_2_13 "Esercizi netacad/esercizio_1_2_13.cpp")
