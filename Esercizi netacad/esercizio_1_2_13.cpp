@@ -10,11 +10,17 @@ public:
     bool reserveSeats(int number_ob_seats);
     bool canceReservations(int number_ob_seats);
 private:
-    int maxReservations();
     int id;
     int capacity;
     int reserved;
 };
+
+void FlightBooking::printStatus()
+{
+    std::cout << "Flight " << id << " : " << reserved << "/" << capacity
+              << " (" << reserved * 100 / capacity << "%) seats reserved"
+              << std::endl;
+}
 
 FlightBooking::FlightBooking(int id, int capacity, int reserved)
 {
@@ -61,7 +67,18 @@ int main() {
         std::cout << "What would you like to do?: ";
         std::getline(std::cin, command);
 
-        // handle the command
+        if (command == "quit") break;
+
+        std::istringstream iss(command);
+        std::string action;
+        int n;
+        iss >> action;
+
+        bool ok = false;
+        if (action == "add" && iss >> n) ok = booking.reserveSeats(n);
+        else if (action == "cancel" && iss >> n) ok = booking.canceReservations(n);
+
+        if (!ok) std::cout << "Cannot perform this operation" << std::endl;
     }
 
     return 0;
