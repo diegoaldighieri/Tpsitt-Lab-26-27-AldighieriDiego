@@ -40,9 +40,11 @@ int main() {
         capacity = 0;
     std::cout << "Provide flight capacity: ";
     std::cin >> capacity;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     std::cout << "Provide number of reserved seats: ";
     std::cin >> reserved;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     FlightBooking booking(1, capacity, reserved);
 
